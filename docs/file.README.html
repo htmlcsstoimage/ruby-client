@@ -208,6 +208,14 @@ API errors and transport failures follow the existing image-method behavior.</p>
 </code></pre>
 <p>Deletion returns <code>true</code> when accepted, or the API response on failure. Empty
 batch lists succeed without an API request, matching <code>delete_image_batch</code>.</p>
+<h3 id="Create_a_batch_of_recordings">Create a batch of recordings</h3>
+<p>Record a page at two viewport sizes. Both variations inherit the shared URL and duration. Each gets its own recording ID and media URL in request order. <a href="https://docs.htmlcsstoimage.com/getting-started/using-the-api/#batch-recording-creation">Batch recording API reference</a></p>
+<pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_batch'>batch</span> <span class='op'>=</span> <span class='id identifier rubyid_client'>client</span><span class='period'>.</span><span class='id identifier rubyid_create_recording_batch'>create_recording_batch</span><span class='lparen'>(</span>
+  <span class='lbracket'>[</span><span class='lbrace'>{</span><span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>viewport_width:</span> <span class='int'>390</span><span class='comma'>,</span> <span class='label'>viewport_height:</span> <span class='int'>844</span> <span class='rbrace'>}</span><span class='rbracket'>]</span><span class='comma'>,</span>
+  <span class='lbrace'>{</span> <span class='label'>url:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>https://example.com/</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>duration_ms:</span> <span class='int'>3000</span><span class='comma'>,</span> <span class='label'>viewport_width:</span> <span class='int'>1280</span><span class='comma'>,</span> <span class='label'>viewport_height:</span> <span class='int'>720</span> <span class='rbrace'>}</span>
+<span class='rparen'>)</span>
+<span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_batch'>batch</span><span class='period'>.</span><span class='id identifier rubyid_recordings'>recordings</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:recording_url</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_batch'>batch</span><span class='period'>.</span><span class='id identifier rubyid_success?'>success?</span>
+</code></pre>
 <p>See the <a href="https://docs.htmlcsstoimage.com/getting-started/recordings/">recording guide</a>,
 <a href="https://docs.htmlcsstoimage.com/parameters/actions/">actions reference</a>, and
 <a href="https://docs.htmlcsstoimage.com/parameters/trigger/">trigger reference</a> for
@@ -356,7 +364,7 @@ and, for URL screenshots, <code>headers</code>, <code>additional_header_origins<
 <p>See the <a href="https://docs.htmlcsstoimage.com/getting-started/using-the-api/#batch-templated-image-creation">API reference</a> for plan limits and examples.</p></div></div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:27:34 2026 by
+  Generated on Mon Dec  7 11:24:39 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.45 (ruby-3.3.5).
 </div>

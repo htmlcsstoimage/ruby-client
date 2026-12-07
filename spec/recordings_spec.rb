@@ -91,6 +91,18 @@ RSpec.describe "HTMLCSSToImage recordings" do
     expect(Marshal.dump(params)).to eq(before)
   end
 
+  it "posts partial variations and returns recording details in order" do
+    defaults = { html: "<p>Demo</p>", duration_ms: 3000 }
+    variations = [{}, { url: "https://example.com", actions: [] }]
+    WebMock.stub_request(:post, "https://hcti.io/v1/recording/batch")
+      .with(headers: { "Authorization" => authorization }, body: { variations: variations, default_options: defaults }.to_json)
+      .to_return(status: 200, body: { recordings: [created, created.merge(id: "two")] }.to_json,
+                 headers: { "Content-Type" => "application/json" })
+
+    expect(client.create_recording_batch(variations, defaults).recordings.map(&:id)).to eq(["recording-id", "two"])
+    expect(client.create_recording_batch([]).recordings).to eq([])
+  end
+
   it "creates URL recordings with headers and source-specific options" do
     params = options.merge(
       audio: { "url" => "https://cdn.example.com/audio/intro.mp3" },
@@ -205,12 +217,14 @@ RSpec.describe "HTMLCSSToImage recordings" do
   {
     create_html_css_recording: ["<h1>Hello</h1>", { duration_ms: 1000 }],
     create_url_recording: ["https://example.com", { duration_ms: 1000 }],
+    create_recording_batch: [[{ url: "https://example.com", duration_ms: 1000 }]],
     fetch_recording_status: ["recording-id"],
     delete_recording: ["recording-id"],
     delete_recording_batch: [["recording-id"]]
   }.each do |method, arguments|
     verb, path = case method
                  when :create_html_css_recording, :create_url_recording then [:post, "/v1/recording"]
+                 when :create_recording_batch then [:post, "/v1/recording/batch"]
                  when :fetch_recording_status then [:get, "/v1/recordings/recording-id/status"]
                  when :delete_recording then [:delete, "/v1/recordings/recording-id"]
                  else [:delete, "/v1/recordings/batch"]

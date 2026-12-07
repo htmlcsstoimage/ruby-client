@@ -209,6 +209,18 @@ client.delete_recording_batch(["first-id", "second-id"])
 Deletion returns `true` when accepted, or the API response on failure. Empty
 batch lists succeed without an API request, matching `delete_image_batch`.
 
+### Create a batch of recordings
+
+Record a page at two viewport sizes. Both variations inherit the shared URL and duration. Each gets its own recording ID and media URL in request order. [Batch recording API reference](https://docs.htmlcsstoimage.com/getting-started/using-the-api/#batch-recording-creation)
+
+```ruby
+batch = client.create_recording_batch(
+  [{}, { viewport_width: 390, viewport_height: 844 }],
+  { url: "https://example.com/", duration_ms: 3000, viewport_width: 1280, viewport_height: 720 }
+)
+puts batch.recordings.map(&:recording_url) if batch.success?
+```
+
 See the [recording guide](https://docs.htmlcsstoimage.com/getting-started/recordings/),
 [actions reference](https://docs.htmlcsstoimage.com/parameters/actions/), and
 [trigger reference](https://docs.htmlcsstoimage.com/parameters/trigger/) for

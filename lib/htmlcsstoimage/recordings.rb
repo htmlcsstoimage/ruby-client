@@ -68,6 +68,18 @@ class HTMLCSSToImage
     self.class.post("/v1/recording", basic_auth: @auth, body: body)
   end
 
+  # Creates one recording per variation using shared defaults.
+  # @param variations [Array<Hash>] per-recording options, in result order
+  # @param default_options [Hash, nil] shared recording source, duration, and settings
+  # @return [HTMLCSSToImage::ApiResponse] ordered results at `.recordings`
+  def create_recording_batch(variations, default_options = nil)
+    return ApiResponse.new(recordings: []) if variations.empty?
+
+    body = { variations: variations }
+    body[:default_options] = default_options unless default_options.nil?
+    self.class.post("/v1/recording/batch", basic_auth: @auth, body: body.to_json)
+  end
+
   # Fetches a recording's current lifecycle state once. Checking status is
   # optional: requesting the `recording_url` directly waits until it is ready.
   # HTTP 200 and 202 both return status information. The states `ready`,

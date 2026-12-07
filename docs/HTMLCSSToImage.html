@@ -149,7 +149,7 @@
 
 </div>
         </dt>
-        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>1.1.1</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>1.2.0</span><span class='tstring_end'>&quot;</span></span></pre></dd>
       
     </dl>
   
@@ -252,6 +252,28 @@
 
   
     <span class="summary_desc"><strong>Deprecated.</strong> <div class='inline'><p>Use <span class='object_link'><a href="#generate_templated_image_url-instance_method" title="HTMLCSSToImage#generate_templated_image_url (method)">#generate_templated_image_url</a></span> instead.</p></div></span>
+
+</li>
+
+
+        <li class="public ">
+  <span class="summary_signature">
+
+      <a href="#create_recording_batch-instance_method" title="#create_recording_batch (instance method)">#<strong>create_recording_batch</strong>(variations, default_options = nil)  &#x21d2; HTMLCSSToImage::ApiResponse </a>
+
+
+
+  </span>
+
+
+
+
+
+
+
+
+
+    <span class="summary_desc"><div class='inline'><p>Creates one recording per variation using shared defaults.</p></div></span>
   
 </li>
 
@@ -1823,6 +1845,103 @@ used. Its <code>template_version</code> value is now honored when present.</p>
 </div>
 
       <div class="method_details ">
+  <h3 class="signature " id="create_recording_batch-instance_method">
+
+    #<strong>create_recording_batch</strong>(variations, default_options = nil)  &#x21d2; <tt><span class='object_link'><a href="HTMLCSSToImage/ApiResponse.html" title="HTMLCSSToImage::ApiResponse (class)">HTMLCSSToImage::ApiResponse</a></span></tt>
+
+
+
+
+
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Creates one recording per variation using shared defaults.</p>
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+
+    <li>
+
+        <span class='name'>variations</span>
+
+
+        <span class='type'>(<tt>Array&lt;Hash&gt;</tt>)</span>
+
+
+
+        &mdash;
+        <div class='inline'><p>per-recording options, in result order</p></div>
+
+    </li>
+
+    <li>
+
+        <span class='name'>default_options</span>
+
+
+        <span class='type'>(<tt>Hash</tt>, <tt>nil</tt>)</span>
+
+
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+
+
+        &mdash;
+        <div class='inline'><p>shared recording source, duration, and settings</p></div>
+
+    </li>
+
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+
+    <li>
+
+
+        <span class='type'>(<tt><span class='object_link'><a href="HTMLCSSToImage/ApiResponse.html" title="HTMLCSSToImage::ApiResponse (class)">HTMLCSSToImage::ApiResponse</a></span></tt>)</span>
+
+
+
+        &mdash;
+        <div class='inline'><p>ordered results at <code>.recordings</code></p></div>
+
+    </li>
+
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+75
+76
+77
+78
+79
+80
+81</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/htmlcsstoimage/recordings.rb', line 75</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_create_recording_batch'>create_recording_batch</span><span class='lparen'>(</span><span class='id identifier rubyid_variations'>variations</span><span class='comma'>,</span> <span class='id identifier rubyid_default_options'>default_options</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='const'><span class='object_link'><a href="HTMLCSSToImage/ApiResponse.html" title="HTMLCSSToImage::ApiResponse (class)">ApiResponse</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="HTMLCSSToImage#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='label'>recordings:</span> <span class='lbracket'>[</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_variations'>variations</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+
+  <span class='id identifier rubyid_body'>body</span> <span class='op'>=</span> <span class='lbrace'>{</span> <span class='label'>variations:</span> <span class='id identifier rubyid_variations'>variations</span> <span class='rbrace'>}</span>
+  <span class='id identifier rubyid_body'>body</span><span class='lbracket'>[</span><span class='symbol'>:default_options</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_default_options'>default_options</span> <span class='kw'>unless</span> <span class='id identifier rubyid_default_options'>default_options</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span>
+  <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_post'>post</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>/v1/recording/batch</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>basic_auth:</span> <span class='ivar'>@auth</span><span class='comma'>,</span> <span class='label'>body:</span> <span class='id identifier rubyid_body'>body</span><span class='period'>.</span><span class='id identifier rubyid_to_json'>to_json</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+
+      <div class="method_details ">
   <h3 class="signature " id="create_template-instance_method">
 
     #<strong>create_template</strong>(html, params = {})  &#x21d2; <tt><span class='object_link'><a href="HTMLCSSToImage/ApiResponse.html" title="HTMLCSSToImage::ApiResponse (class)">HTMLCSSToImage::ApiResponse</a></span></tt>
@@ -3018,14 +3137,14 @@ Supplying template_id resets the inherited version; omit a version to use latest
       <pre class="lines">
 
 
-91
-92
-93
-94
-95</pre>
+103
+104
+105
+106
+107</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/htmlcsstoimage/recordings.rb', line 91</span>
+      <pre class="code"><span class="info file"># File 'lib/htmlcsstoimage/recordings.rb', line 103</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_delete_recording'>delete_recording</span><span class='lparen'>(</span><span class='id identifier rubyid_recording_id'>recording_id</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_response'>response</span> <span class='op'>=</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>/v1/recordings/</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_recording_id'>recording_id</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>basic_auth:</span> <span class='ivar'>@auth</span><span class='rparen'>)</span>
@@ -3096,20 +3215,20 @@ Empty lists succeed without calling the API, as with <span class='object_link'><
       <pre class="lines">
 
 
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112</pre>
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/htmlcsstoimage/recordings.rb', line 102</span>
+      <pre class="code"><span class="info file"># File 'lib/htmlcsstoimage/recordings.rb', line 114</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_delete_recording_batch'>delete_recording_batch</span><span class='lparen'>(</span><span class='id identifier rubyid_recording_ids'>recording_ids</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>true</span> <span class='kw'>if</span> <span class='id identifier rubyid_recording_ids'>recording_ids</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
@@ -3198,12 +3317,12 @@ passes them through as-is.</p>
       <pre class="lines">
 
 
-83
-84
-85</pre>
+95
+96
+97</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/htmlcsstoimage/recordings.rb', line 83</span>
+      <pre class="code"><span class="info file"># File 'lib/htmlcsstoimage/recordings.rb', line 95</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fetch_recording_status'>fetch_recording_status</span><span class='lparen'>(</span><span class='id identifier rubyid_recording_id'>recording_id</span><span class='rparen'>)</span>
   <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_get'>get</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>/v1/recordings/</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_recording_id'>recording_id</span><span class='embexpr_end'>}</span><span class='tstring_content'>/status</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>basic_auth:</span> <span class='ivar'>@auth</span><span class='rparen'>)</span>
@@ -4352,7 +4471,7 @@ values are meaningful.</p>
 </div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:27:34 2026 by
+  Generated on Mon Dec  7 11:24:40 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.45 (ruby-3.3.5).
 </div>
